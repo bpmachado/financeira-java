@@ -1,0 +1,8 @@
+#Criando um network para fazer a comunicação entre o pgadmin e postgres
+docker network create financeira-network
+
+#Subir uma imagem do postgres com network
+docker run --name financeiradb -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=financeiradb --network financeira-network -d postgres:16.3
+
+#Subir uma imagem do pdadmin com network
+docker run --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin --network financeira-network -d dpage/pgadmin4
